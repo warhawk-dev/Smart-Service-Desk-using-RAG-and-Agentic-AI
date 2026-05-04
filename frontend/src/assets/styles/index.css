@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@keyframes dot-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%       { transform: translateY(-3px); opacity: 1; }
+}
+
+@layer base {
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    @apply bg-white text-gray-900 min-h-screen overflow-y-scroll;
+    scrollbar-gutter: stable;
+  }
+}
+
+@layer utilities {
+  .animate-dot-bounce { animation: dot-bounce 1s ease-in-out infinite; }
+}
+
+@layer components {
+  /* ── Layout ──────────────────────────── */
+  .layout       { @apply flex h-screen overflow-hidden; }
+  .main-content { @apply flex-1 p-8 overflow-y-auto; }
+
+  /* ── Cards ───────────────────────────── */
+  .card      { @apply bg-white rounded-xl shadow-sm border border-gray-100; }
+  .stat-grid {
+    @apply grid gap-4 mb-6;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  .stat-card       { @apply bg-white rounded-xl p-5 shadow-sm border border-gray-100 text-center; }
+  .stat-card .value { @apply text-4xl font-bold; }
+  .stat-card .label { @apply text-xs text-gray-500 mt-1; }
+
+  /* ── Page header ─────────────────────── */
+  .page-header    { @apply flex justify-between items-center mb-6; }
+  .page-header h1 { @apply text-xl font-bold text-gray-900 flex items-center gap-2; }
+
+  /* ── Buttons ─────────────────────────── */
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-opacity hover:opacity-85;
+    font-family: inherit;
+  }
+  .btn-primary { @apply bg-emerald-900 text-white; }
+  .btn-danger  { @apply bg-red-500 text-white; }
+  .btn-success { @apply bg-green-600 text-white; }
+  .btn-outline { @apply bg-transparent border border-gray-200 text-gray-600; }
+  .btn:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  /* ── Badges ──────────────────────────── */
+  .badge          { @apply inline-block px-2 py-0.5 rounded-full text-[0.7rem] font-semibold uppercase tracking-wide; }
+  .badge-open     { @apply bg-blue-100 text-blue-700; }
+  .badge-progress { @apply bg-yellow-100 text-yellow-800; }
+  .badge-closed   { @apply bg-green-100 text-green-800; }
+  .badge-high     { @apply bg-red-100 text-red-800; }
+  .badge-medium   { @apply bg-amber-100 text-amber-800; }
+  .badge-low      { @apply bg-sky-100 text-sky-700; }
+
+  /* ── Tables ──────────────────────────── */
+  table     { @apply w-full border-collapse; }
+  thead th  { @apply text-left px-3 py-2.5 text-xs text-gray-500 uppercase tracking-wider border-b border-gray-200; }
+  tbody td  { @apply px-3 py-3 text-sm border-b border-gray-100 align-middle; }
+  tbody tr:hover { @apply bg-gray-50; }
+
+  /* ── Forms ───────────────────────────── */
+  .form-group       { @apply flex flex-col gap-1 mb-4; }
+  .form-group label { @apply text-xs font-semibold text-gray-600; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    @apply px-3 py-2 border border-gray-200 rounded-lg text-sm outline-none text-gray-900 bg-white;
+    font-family: inherit;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { @apply border-gray-400; }
+  .form-group textarea { @apply resize-y; min-height: 90px; }
+
+  /* ── Message thread ──────────────────── */
+  .message-thread {
+    @apply flex-1 min-h-0 overflow-y-auto flex flex-col gap-3;
+    scroll-behavior: smooth;
+  }
+  .message-bubble        { @apply max-w-[70%] px-4 py-3 rounded-xl text-sm leading-relaxed; }
+  .message-bubble.mine   { @apply self-end bg-gray-100 text-gray-900 rounded-br-sm; }
+  .message-bubble.other  { @apply self-start bg-white text-gray-900 border border-gray-200 rounded-bl-sm; }
+  .message-bubble .meta  { @apply text-[0.7rem] text-gray-400 mt-1; }
+
+  /* ── Misc ────────────────────────────── */
+  .error-msg { @apply text-red-500 text-xs mt-2; }
+  .info-msg  { @apply text-gray-500 text-sm text-center p-8; }
+}
