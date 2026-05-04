@@ -13,8 +13,6 @@ class Message(Base):
     sender_id = Column(Integer, ForeignKey("users.user_id"), nullable=False)
 
     message = Column(Text, nullable=False)
-
-    # ✅ FIXED HERE
     created_at = Column(
         DateTime,
         default=lambda: datetime.now(ZoneInfo("Asia/Kolkata")),

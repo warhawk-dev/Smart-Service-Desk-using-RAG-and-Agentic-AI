@@ -15,7 +15,4 @@ class User(Base):
     role = Column(Enum("customer", "agent", "admin"), nullable=False)
     is_active = Column(Boolean, default=True)
     department = Column(String(20), nullable=True)  # IT / HR / Facilities (agents only)
-    created_at = Column(
-        DateTime,
-        default=lambda: datetime.now(IST)
-    )
+    created_at = Column(DateTime, default=lambda: datetime.now(IST))
